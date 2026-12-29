@@ -36,7 +36,7 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/dolby/sepolicy/vendor
 
 # Kernel
-TARGET_KERNEL_CONFIG := vendor/liber_defconfig
+TARGET_KERNEL_CONFIG := vendor/liber_6.6_defconfig
 
 # Kernel modules - Audio
 TARGET_MODULE_ALIASES += \
