@@ -43,6 +43,12 @@ on init
    chmod 0664 /sys/devices/platform/soc/a8c000.i2c/i2c-2/2-000d/akm09970/control/delay
    chmod 0664 /sys/devices/platform/soc/a8c000.i2c/i2c-2/2-000d/akm09970/control/enable
    chmod 0664 /sys/devices/platform/soc/a8c000.i2c/i2c-2/2-000d/akm09970/control/rawdata
+   chown system system /sys/devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a8c000.i2c/i2c-0/0-000d/akm09970/control/delay
+   chown system system /sys/devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a8c000.i2c/i2c-0/0-000d/akm09970/control/enable
+   chown system system /sys/devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a8c000.i2c/i2c-0/0-000d/akm09970/control/rawdata
+   chmod 0664 /sys/devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a8c000.i2c/i2c-0/0-000d/akm09970/control/delay
+   chmod 0664 /sys/devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a8c000.i2c/i2c-0/0-000d/akm09970/control/enable
+   chmod 0664 /sys/devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a8c000.i2c/i2c-0/0-000d/akm09970/control/rawdata
 
 on post-fs
    #create and change ownership and access mode for popup device
