@@ -38,7 +38,11 @@ BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/dolby/sepolicy/vendor
 # Kernel
 TARGET_KERNEL_VERSION := 6.6
 TARGET_KERNEL_CONFIG := vendor/liber_6.6_defconfig
-TARGET_KERNEL_DTB := qcom/clo-6.6/sdmmagpie-liber.dtb
+TARGET_KERNEL_DTB := \
+    qcom/clo-6.6/sdmmagpie-liber.dtb \
+    qcom/clo-6.6/sdmmagpie-liber-evt1-overlay.dtbo \
+    qcom/clo-6.6/sdmmagpie-liber-dvt-overlay.dtbo \
+    qcom/clo-6.6/sdmmagpie-liber-dvt2-overlay.dtbo
 
 # Kernel modules - Audio
 TARGET_MODULE_ALIASES += \
