@@ -31,3 +31,7 @@ PRODUCT_VENDOR_PROPERTIES += \
     ro.vendor.sensors.mot_ltv=true \
     persist.vendor.sensors.hal_trigger_ssr=true \
     persist.vendor.sensors.odl.adsp=true
+
+# Display
+PRODUCT_VENDOR_PROPERTIES += \
+    vendor.display.disable_offline_rotator=0

@@ -191,7 +191,7 @@
     <!-- Multimode Voice1 -->
     <ctl name="WSA_CDC_DMA_RX_0_Voice Mixer VoiceMMode1" value="0" />
     <ctl name="RX_CODEC_DMA_RX_0_Voice Mixer VoiceMMode1" value="0" />
-    <ctl name="TERT_MI2S_RX_Voice Mixer VoiceMMode1" value="0" />
+    <ctl name="TERT_MI2S_RX Voice Mixer VoiceMMode1" value="0" />
     <ctl name="VoiceMMode1_Tx Mixer TX_CDC_DMA_TX_3_MMode1" value="0" />
     <!-- Multimode Voice1 BTSCO -->
     <ctl name="SLIM_7_RX_Voice Mixer VoiceMMode1" value="0" />
@@ -208,7 +208,7 @@
     <!-- Multimode Voice2 -->
     <ctl name="WSA_CDC_DMA_RX_0_Voice Mixer VoiceMMode2" value="0" />
     <ctl name="RX_CODEC_DMA_RX_0_Voice Mixer VoiceMMode2" value="0" />
-    <ctl name="TERT_MI2S_RX_Voice Mixer VoiceMMode2" value="0" />
+    <ctl name="TERT_MI2S_RX Voice Mixer VoiceMMode2" value="0" />
     <ctl name="VoiceMMode2_Tx Mixer TX_CDC_DMA_TX_3_MMode2" value="0" />
     <!-- Multimode Voice2 BTSCO -->
     <ctl name="SLIM_7_RX_Voice Mixer VoiceMMode2" value="0" />
@@ -317,11 +317,14 @@
     <ctl name="RX_COMP2 Switch" value="0" />
     <ctl name="HPHL_COMP Switch" value="0" />
     <ctl name="HPHR_COMP Switch" value="0" />
+    <ctl name="HPHL Switch" value="0" />
+    <ctl name="HPHR Switch" value="0" />
+    <ctl name="LO Switch" value="0" />
     <ctl name="EAR_RDAC Switch" value="0" />
     <ctl name="HPHL_RDAC Switch" value="0" />
     <ctl name="HPHR_RDAC Switch" value="0" />
     <ctl name="RDAC3_MUX" value="RX1" />
-    <ctl name="RX_EAR Mode" value="OFF" />
+    <ctl name="RX_EAR Mode Switch" value="0" />
 
     <!-- TX Controls -->
     <ctl name="TX_CDC_DMA_TX_3 Channels" value="One" />
@@ -425,11 +428,11 @@
     <ctl name="IIR0 INP2 MUX" value="ZERO" />
     <ctl name="IIR0 INP3 MUX" value="ZERO" />
     <!-- smart amplifier start -->
-    <ctl name="SPK PCM Soft Ramp" value="Off" />
-    <ctl name="SPK AMP PCM Gain" value="4" />
+    <ctl name="PCM Soft Ramp" value="Off" />
+    <ctl name="Analog PCM Volume" value="4" />
     <ctl name="SPK AMP Enable Switch" value="0" />
     <ctl name="SPK Fast Use Case Switch Enable" value="0" />
-    <ctl name="SPK PCM Source" value="ASP" />
+    <ctl name="PCM Source" value="ASP" />
     <ctl name="SPK DSP1 Preload Switch" value="1" />
     <ctl name="SPK Fast Use Case Delta File" value="spk_fast_switch1-hs.txt" />
     <ctl name="Cirrus SE" value="Disable" />
@@ -2064,7 +2067,7 @@
     </path>
 
     <path name="voicemmode1-call speaker">
-        <ctl name="TERT_MI2S_RX_Voice Mixer VoiceMMode1" value="1" />
+        <ctl name="TERT_MI2S_RX Voice Mixer VoiceMMode1" value="1" />
         <ctl name="VoiceMMode1_Tx Mixer TX_CDC_DMA_TX_3_MMode1" value="1" />
     </path>
 
@@ -2119,7 +2122,7 @@
     </path>
 
     <path name="voicemmode2-call speaker">
-        <ctl name="TERT_MI2S_RX_Voice Mixer VoiceMMode2" value="1" />
+        <ctl name="TERT_MI2S_RX Voice Mixer VoiceMMode2" value="1" />
         <ctl name="VoiceMMode2_Tx Mixer TX_CDC_DMA_TX_3_MMode2" value="1" />
     </path>
 
@@ -2672,7 +2675,7 @@
     </path>
 
     <path name="speaker">
-        <ctl name="SPK AMP PCM Gain" value="17" />
+        <ctl name="Analog PCM Volume" value="17" />
         <ctl name="SPK PCM Source" value="DSP" />
 	<ctl name="Cirrus SE" value="Enable" />
         <ctl name="SPK Fast Use Case Delta File" value="spk_fast_switch1-hs.txt" />
@@ -2759,9 +2762,10 @@
         <ctl name="RX_CODEC_DMA_RX_0 Channels" value="One" />
         <ctl name="RX INT0_1 MIX1 INP0" value="RX0" />
         <ctl name="RX INT0 DEM MUX" value="CLSH_DSM_OUT" />
+        <ctl name="HPHL Switch" value="1" />
         <ctl name="EAR_RDAC Switch" value="1" />
         <ctl name="RDAC3_MUX" value="RX1" />
-        <ctl name="RX_EAR Mode" value="ON" />
+        <ctl name="RX_EAR Mode Switch" value="1" />
     </path>
 
     <path name="handset-mic">
@@ -2777,6 +2781,8 @@
 	<ctl name="RX INT1_1 MIX1 INP0" value="RX1" />
 	<ctl name="RX INT0 DEM MUX" value="CLSH_DSM_OUT" />
 	<ctl name="RX INT1 DEM MUX" value="CLSH_DSM_OUT" />
+	<ctl name="HPHL Switch" value="1" />
+	<ctl name="HPHR Switch" value="1" />
 	<ctl name="HPHL_RDAC Switch" value="1" />
 	<ctl name="HPHR_RDAC Switch" value="1" />
 	<ctl name="HPHL Volume" value="16" />
@@ -2823,7 +2829,7 @@
     </path>
 
     <path name="voice-speaker">
-        <ctl name="SPK AMP PCM Gain" value="17" />
+        <ctl name="Analog PCM Volume" value="17" />
         <ctl name="SPK PCM Source" value="DSP" />
 	<ctl name="Cirrus SE" value="Enable" />
         <ctl name="SPK Fast Use Case Delta File" value="spk_fast_switch2-hs.txt" />
@@ -2859,6 +2865,8 @@
         <ctl name="RX INT1_1 MIX1 INP0" value="RX1" />
         <ctl name="RX INT0 DEM MUX" value="CLSH_DSM_OUT" />
         <ctl name="RX INT1 DEM MUX" value="CLSH_DSM_OUT" />
+        <ctl name="HPHL Switch" value="1" />
+        <ctl name="HPHR Switch" value="1" />
         <ctl name="HPHL_RDAC Switch" value="1" />
         <ctl name="HPHR_RDAC Switch" value="1" />
     </path>
@@ -3109,6 +3117,7 @@
         <ctl name="RX INT0 DEM MUX" value="CLSH_DSM_OUT" />
         <ctl name="RX_COMP1 Switch" value="1" />
         <ctl name="HPHL_COMP Switch" value="1" />
+        <ctl name="HPHL Switch" value="1" />
         <ctl name="HPHL_RDAC Switch" value="1" />
     </path>
 
