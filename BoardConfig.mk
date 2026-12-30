@@ -36,7 +36,9 @@ DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE += \
 BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/dolby/sepolicy/vendor
 
 # Kernel
+TARGET_KERNEL_VERSION := 6.6
 TARGET_KERNEL_CONFIG := vendor/liber_6.6_defconfig
+TARGET_KERNEL_DTB := qcom/clo-6.6/sdmmagpie-liber.dtb
 
 # Kernel modules - Audio
 TARGET_MODULE_ALIASES += \
