@@ -13,4 +13,4 @@ scanning, so the 3.9.1 libraries are no longer installed by the platform.
 These binaries are the BSD-licensed AOSP prebuilts from
 `prebuilts/misc/protobuf_vendorcompat` at tag `android-16.0.0_r2`, the last
 release that shipped the 3.9.1 ABI. They are installed to
-`/vendor/lib{,64}` by `common.mk`.
+`/vendor/lib{,64}` by `device.mk`.
