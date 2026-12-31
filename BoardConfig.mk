@@ -58,6 +58,7 @@ TARGET_KERNEL_DTB := \
     qcom/clo-6.6/sdmmagpie-liber-evt1-overlay.dtbo \
     qcom/clo-6.6/sdmmagpie-liber-dvt-overlay.dtbo \
     qcom/clo-6.6/sdmmagpie-liber-dvt2-overlay.dtbo
+TARGET_KERNEL_CLANG_VERSION := r547379
 TARGET_KERNEL_ADDITIONAL_FLAGS := \
     LLVM=1 \
     LLVM_IAS=1
