@@ -30,3 +30,6 @@ allow hal_motpopup_default sysfs:file { read write };
 allow hal_motpopup_default uhid_device:chr_file write;
 allow hal_motpopup_default uhid_device:chr_file open;
 allow hal_motpopup_default uhid_device:chr_file ioctl;
+
+binder_use(hal_motpopup_default)
+allow hal_motpopup_default fwk_sensor_service:service_manager find;
