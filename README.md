@@ -17,3 +17,11 @@ Rear Camera  | 64 MP (f/1.8, wide, PADF) + 8 MP (f/2.2, ultrawide) + 5MP (f/2.2,
 Front Camera | 16 MP (f/2.0)
 
 ![Device Picture](https://fdn2.gsmarena.com/vv/pics/motorola/motorola-one-fusion-plus-1.jpg)
+
+## Standalone tree
+
+This branch merges `device/motorola/sm6150-common` (`fa61d33d`) and
+`vendor/motorola/sm6150-common` (`47f2e7a`) directly into `liber`.
+SM6150 common blobs remain sourced from Hanoip `S2RI32.32-20-9-9-2`
+(`proprietary-files-hanoip.txt`), while liber blobs remain sourced from
+Liber `RPIS31.Q2-42-25-1` (`proprietary-files.txt`).

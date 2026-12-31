@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+/*
+** Copyright 2015, The Android Open Source Project
+**
+** Licensed under the Apache License, Version 2.0 (the "License");
+** you may not use this file except in compliance with the License.
+** You may obtain a copy of the License at
+**
+**     http://www.apache.org/licenses/LICENSE-2.0
+**
+** Unless required by applicable law or agreed to in writing, software
+** distributed under the License is distributed on an "AS IS" BASIS,
+** WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+** See the License for the specific language governing permissions and
+** limitations under the License.
+*/
+-->
+
+<!-- These resources are around just to allow their values to be customized
+     for different hardware and product builds. -->
+<resources>
+    <!-- Doze: does this device support STATE_DOZE?  -->
+    <bool name="doze_display_state_supported">true</bool>
+
+    <!-- The CPU temperature divider, if needed -->
+    <integer name="config_cpuTempDivider" translatable="true">1000</integer>
+
+    <!-- FPSInfoService FPS node file path -->
+    <string name="config_fpsInfoSysNode" translatable="true">/sys/class/drm/sde-crtc-0/measured_fps</string>
+
+    <!-- Update battery wattage, voltage, and current every second while on charger -->
+    <bool name="config_alternateFastchargeInfoUpdate">true</bool>
+
+    <!-- TurboPower Animated Lockscreen Charging -->
+    <bool name="config_useCustomChargingAnim">true</bool>
+    <integer name="config_chargingAnimMode">1</integer>
+    <integer name="config_chargingAnimDimAlpha">140</integer>
+    <integer name="config_chargingAnimLowBatteryThreshold">20</integer>
+
+    <!-- Themed Pill Battery Style (Android 15 / 16 aesthetics) -->
+    <bool name="config_themedBatteryPillStyle">true</bool>
+    <bool name="config_themedBatteryPillOutline">true</bool>
+    <bool name="config_themedBatteryPillNub">true</bool>
+    <bool name="config_themedBatteryPercentWhileCharging">true</bool>
+
+    <!-- CPU Temperature Monitoring (SM6150 SoC thermal zone 0) -->
+    <string name="config_cpuTempSensor" translatable="true">/sys/class/thermal/thermal_zone0/temp</string>
+
+    <!-- SM6150 CPU Topology: 6x Cortex-A55 (cores 0-5), 2x Cortex-A76 (cores 6-7) -->
+    <string name="config_displayCpus" translatable="true">0,1,2,3,4,5,6,7</string>
+
+    <!-- LCD Display Optimizations -->
+    <bool name="config_systemBarBurnInProtection">false</bool>
+    <bool name="config_udfpsMtkGhbmDimming">false</bool>
+    <bool name="config_disableSmartPixelsOnUDFPS">false</bool>
+
+    <!-- Both devices are 4G LTE only (Snapdragon 730/732G); hide 5G VoNR toggle -->
+    <bool name="config_supportsVONR">false</bool>
+
+    <!-- Keep software corner decorations disabled unless HWC crashes -->
+    <bool name="config_disableHwcScreenDecoration">false</bool>
+
+</resources>

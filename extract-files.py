@@ -9,6 +9,7 @@ from extract_utils.fixups_blob import (
     blob_fixups_user_type,
 )
 from extract_utils.fixups_lib import (
+    lib_fixup_remove,
     lib_fixups,
     lib_fixups_user_type,
 )
@@ -20,14 +21,15 @@ from extract_utils.main import (
 namespace_imports = [
     'device/motorola/liber',
     'hardware/motorola',
+    'hardware/qcom/sm8150/gps',
     'hardware/qcom-caf/sm8150',
     'hardware/qcom-caf/wlan',
-    'vendor/motorola/sm6150-common',
     'vendor/qcom/opensource/commonsys/display',
     'vendor/qcom/opensource/commonsys-intf/display',
     'vendor/qcom/opensource/dataservices',
     'vendor/qcom/opensource/display',
 ]
+
 
 def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_{partition}' if partition == 'vendor' else None
@@ -36,18 +38,35 @@ def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
 lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
     (
+        'libmmosal',
         'motorola.hardware.popup@1.0',
+        'vendor.qti.hardware.fm@1.0',
+        'vendor.qti.imsrtpservice@3.0',
     ): lib_fixup_vendor_suffix,
+    (
+        'libqsap_sdk',
+        'libwpa_client',
+    ): lib_fixup_remove,
 }
 
 blob_fixups: blob_fixups_user_type = {
+    ('product/etc/permissions/vendor.qti.hardware.data.connection-V1.0-java.xml',
+     'product/etc/permissions/vendor.qti.hardware.data.connection-V1.1-java.xml'): blob_fixup()
+        .regex_replace('xml version="2.0"', 'xml version="1.0"'),
+    'system_ext/etc/permissions/moto-telephony.xml': blob_fixup()
+        .regex_replace('system/framework', 'system/system_ext/framework'),
     ('vendor/lib64/hw/camera.qcom.so',
      'vendor/lib64/hw/com.qti.chi.override.so'): blob_fixup()
         .binary_regex_replace(b'camera.mot.is.coming.cts', b'vendor.camera.coming.cts'),
+    'vendor/lib64/libwvhidl.so': blob_fixup()
+        .add_needed('libcrypto_shim.so'),
     'vendor/lib64/sensors.moto.so': blob_fixup()
         .add_needed('libbase_shim.so'),
 }  # fmt: skip
 
+# Note: Blobs are split by source firmware to preserve provenance:
+#   - proprietary-files.txt: extracted from Liber RPIS31.Q2-42-25-1
+#   - proprietary-files-hanoip.txt: extracted from Hanoip S2RI32.32-20-9-9-2
 module = ExtractUtilsModule(
     'liber',
     'motorola',
@@ -55,7 +74,8 @@ module = ExtractUtilsModule(
     lib_fixups=lib_fixups,
     namespace_imports=namespace_imports,
 )
+module.add_proprietary_file('proprietary-files-hanoip.txt')
 
 if __name__ == '__main__':
-    utils = ExtractUtils.device_with_common(module, 'sm6150-common', module.vendor)
+    utils = ExtractUtils.device(module)
     utils.run()

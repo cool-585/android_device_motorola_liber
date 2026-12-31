@@ -1,4 +1,8 @@
 # All unpinned blobs below are extracted from Liber RPIS31.Q2-42-25-1
+# Note: vendor/firmware/ath10k/WCN3990/hw1.0/{board-2.bin,firmware-5.bin}
+# are also shipped directly in vendor/motorola/liber for Linux 6.6 Wi-Fi.
+# Common SM6150 blobs (from Hanoip S2RI32.32-20-9-9-2) live in
+# proprietary-files-hanoip.txt to keep firmware provenance separate.
 
 # ACDB
 vendor/etc/acdbdata/Bluetooth_cal.acdb
