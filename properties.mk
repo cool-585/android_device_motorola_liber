@@ -230,21 +230,18 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
 
 # Media
 PRODUCT_PROPERTY_OVERRIDES += \
-    media.stagefright.thumbnail.prefer_hw_codecs=true \
     debug.stagefright.c2inputsurface=-1 \
     persist.vendor.media.recorder.bt709=true
 
 PRODUCT_PRODUCT_PROPERTIES += \
-    media.settings.xml=/vendor/etc/media_profiles_vendor.xml
+    media.settings.xml=/vendor/etc/media_profiles_vendor.xml \
+    media.stagefright.thumbnail.prefer_hw_codecs=true
 
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
     av.offload.enable=true \
     ro.media.recorder-max-base-layer-fps=60 \
     vendor.swvdec.log.level=1 \
     vendor.vidc.debug.level=1
-
-PRODUCT_PRODUCT_PROPERTIES += \
-    media.stagefright.thumbnail.prefer_hw_codecs=true
 
 # Netflix
 PRODUCT_SYSTEM_DEFAULT_PROPERTIES += \
