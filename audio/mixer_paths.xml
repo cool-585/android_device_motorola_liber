@@ -2972,7 +2972,8 @@
 
     <path name="camcorder-mic">
         <path name="speaker-mic" />
-        <ctl name="ADC2 Volume" value="14" />
+        <ctl name="ADC2 Volume" value="20" />
+        <ctl name="TX_DEC0 Volume" value="96" />
     </path>
 
     <path name="bt-sco-headset">
@@ -3033,15 +3034,15 @@
          <ctl name="TX SMIC MUX1" value="ADC0" />
          <ctl name="TX_AIF1_CAP Mixer DEC0" value="1" />
          <ctl name="ADC1_MIXER Switch" value="1" />
-         <ctl name="ADC1 Volume" value="8" />
-         <ctl name="ADC2 Volume" value="8" />
+         <ctl name="ADC1 Volume" value="20" />
+         <ctl name="ADC2 Volume" value="20" />
     </path>
 
     <path name="dmic-endfire">
         <path name="handset-dmic-endfire" />
         <ctl name="IIR0 INP0 MUX" value="DEC0" />
-        <ctl name="ADC1 Volume" value="14" />
-        <ctl name="ADC2 Volume" value="14" />
+        <ctl name="ADC1 Volume" value="20" />
+        <ctl name="ADC2 Volume" value="20" />
     </path>
 
     <path name="handset-stereo-dmic-ef">
