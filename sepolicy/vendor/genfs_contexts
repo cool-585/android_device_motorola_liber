@@ -11,3 +11,11 @@ genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a80000.spi/spi_
 # Net (Linux 6.6 rps_cpus)
 genfscon sysfs /devices/platform/soc/1e40000.ipa/net u:object_r:sysfs_net:s0
 genfscon sysfs /devices/platform/soc/18800000.wifi/net u:object_r:sysfs_net:s0
+genfscon sysfs /devices/platform/soc/18800000.wifi/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/1e40000.ipa/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/4080000.remoteproc-mss/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/62400000.remoteproc-adsp/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/8300000.remoteproc-cdsp/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/8c0000.qcom,qupv3_0_geni_se/88c000.qcom,qup_uart/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a80000.spi/spi_master/spi0/spi0.0/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/c440000.qcom,spmi/spmi-0/spmi0-00/c440000.qcom,spmi:qcom,pm6150@0:pon@800/c440000.qcom,spmi:qcom,pm6150@0:pon@800:resin/wakeup u:object_r:sysfs_wakeup:s0
