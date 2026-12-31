@@ -18,4 +18,5 @@ LOCAL_PATH := $(call my-dir)
 
 ifneq ($(filter liber,$(TARGET_DEVICE)),)
 include $(call all-makefiles-under,$(LOCAL_PATH))
+include $(LOCAL_PATH)/dolby/RemovePackagesDolby/Android.mk
 endif
