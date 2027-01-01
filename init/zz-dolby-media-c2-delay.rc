@@ -8,10 +8,12 @@
 # and can delay audio codec init.
 #
 # Move it to class late_start (starts after boot) so it never races the DMS HAL.
-# This overrides the service defined in vendor/etc/init/vendor.dolby.media.c2@1.0-service.rc
-override vendor-dolby-media-c2-hal-1-0 /vendor/bin/hw/vendor.dolby.media.c2@1.0-service
+# 'override' is a per-service option (not a section keyword): it lets this
+# definition replace the one in vendor.dolby.media.c2@1.0-service.rc.
+service vendor-dolby-media-c2-hal-1-0 /vendor/bin/hw/vendor.dolby.media.c2@1.0-service
     class late_start
     user mediacodec
     group camera mediadrm drmrpc
     ioprio rt 4
     writepid /dev/cpuset/foreground/tasks
+    override
