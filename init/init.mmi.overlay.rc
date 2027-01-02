@@ -10,9 +10,6 @@ on property:sys.boot_completed=1
 on property:sys.system_server.start_count=*
    restart vendor.mot.popup-hal-1-0
 
-on early-init
-   exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules cirrus_cs35l41 cirrus_playback cirrus_wm_adsp snd_smartpa_aw882xx abov_sar_a96t aw8646 akm09970 focaltech_0flash_mmi.ko
-
 on init
    # Change ownership for for HBM feature
    chown system system /sys/class/graphics/fb0/hbm
@@ -91,10 +88,6 @@ on boot
    chmod 0664 /dev/goodix_fp
    mkdir /data/vendor/gf_data 0770 system system
    mkdir /mnt/vendor/persist/goodix 0770 system system
-
-
-   # in FBE mode, /data is here
-   write /sys/block/sdb/queue/read_ahead_kb 512
 
    # Change ownership and permission for vibrator
    chown system system /sys/class/leds/vibrator/state
