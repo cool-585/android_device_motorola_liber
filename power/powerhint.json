@@ -68,10 +68,12 @@
         "1",
         "2",
         "3",
-        "4"
+        "4",
+        "5",
+        "6"
       ],
       "ResetOnInit": true,
-      "DefaultIndex": 4
+      "DefaultIndex": 6
     },
     {
       "Name": "GPUIdleTimer",
@@ -458,7 +460,7 @@
       "PowerHint": "LOW_POWER",
       "Node": "GPUMinFreq",
       "Duration": 0,
-      "Value": "4"
+      "Value": "6"
     },
     {
       "PowerHint": "LOW_POWER",
