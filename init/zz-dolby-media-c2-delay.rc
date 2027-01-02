@@ -1,13 +1,14 @@
-# Delay-start the Dolby Codec2 audio HAL on liber.
+# Override vendor-dolby-media-c2-hal-1-0 service definition on liber.
 #
-# vendor-dolby-media-c2-hal-1-0 (class hal) races the Dolby DMS HAL at ~2s boot:
-# GetCodec2DolbyComponentStore() builds the component store before the DMS/Dax
-# backend is ready, gets a null shared_ptr, and the HIDL ComponentStore ctor
-# calls sp::incStrong on null -> SIGSEGV in main (tombstone fault addr 0x4).
-# init auto-restarts it, so it self-heals, but it spams tombstones every boot
-# and can delay audio codec init.
+# Kept in class late_start for now; NOTE: Deep Audit v2 (ROM 329) proved
+# late_start does NOT stop the boot SIGSEGV (tombstone_13/14/15, uptime 13s).
+# Disassembly shows GetCodec2DolbyComponentStore() always returns a
+# make_shared<C2DolbyComponentStore>() with no DMS call in its ctor; instead,
+# vendor.dolby.media.c2@1.0-service (API 33 prebuilt) hardcodes
+# operator new(0x108) for ComponentStore::ComponentStore(...) while
+# tombstone_13/14 show RefBase at x0 = x20 + 0x110 with null mRefs.
+# See Phase 8D report for full ABI evidence and live follow-up checks.
 #
-# Move it to class late_start (starts after boot) so it never races the DMS HAL.
 # 'override' is a per-service option (not a section keyword): it lets this
 # definition replace the one in vendor.dolby.media.c2@1.0-service.rc.
 service vendor-dolby-media-c2-hal-1-0 /vendor/bin/hw/vendor.dolby.media.c2@1.0-service
@@ -15,5 +16,5 @@ service vendor-dolby-media-c2-hal-1-0 /vendor/bin/hw/vendor.dolby.media.c2@1.0-s
     user mediacodec
     group camera mediadrm drmrpc
     ioprio rt 4
-    writepid /dev/cpuset/foreground/tasks
+    task_profiles ProcessCapacityHigh
     override
