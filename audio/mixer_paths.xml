@@ -2752,13 +2752,13 @@
 
     <path name="voice-rec-mic">
         <path name="handset-mic" />
-        <ctl name="TX_DEC0 Volume" value="106" />
+        <ctl name="TX_DEC0 Volume" value="112" />
     </path>
 
     <path name="camcorder-mic">
         <path name="speaker-mic" />
         <ctl name="ADC2 Volume" value="20" />
-        <ctl name="TX_DEC0 Volume" value="106" />
+        <ctl name="TX_DEC0 Volume" value="112" />
     </path>
 
     <path name="bt-sco-headset">
@@ -2826,8 +2826,8 @@
          <ctl name="ADC1_MIXER Switch" value="1" />
          <ctl name="ADC1 Volume" value="20" />
          <ctl name="ADC2 Volume" value="20" />
-         <ctl name="TX_DEC0 Volume" value="106" />
-         <ctl name="TX_DEC1 Volume" value="106" />
+         <ctl name="TX_DEC0 Volume" value="112" />
+         <ctl name="TX_DEC1 Volume" value="112" />
     </path>
 
     <path name="dmic-endfire">
@@ -2835,20 +2835,20 @@
         <ctl name="IIR0 INP0 MUX" value="DEC0" />
         <ctl name="ADC1 Volume" value="20" />
         <ctl name="ADC2 Volume" value="20" />
-        <ctl name="TX_DEC0 Volume" value="106" />
-        <ctl name="TX_DEC1 Volume" value="106" />
+        <ctl name="TX_DEC0 Volume" value="112" />
+        <ctl name="TX_DEC1 Volume" value="112" />
     </path>
 
     <path name="handset-stereo-dmic-ef">
         <path name="handset-dmic-endfire" />
-        <ctl name="TX_DEC0 Volume" value="106" />
-        <ctl name="TX_DEC1 Volume" value="106" />
+        <ctl name="TX_DEC0 Volume" value="112" />
+        <ctl name="TX_DEC1 Volume" value="112" />
     </path>
 
     <path name="speaker-stereo-dmic-ef">
         <path name="speaker-dmic-endfire" />
-        <ctl name="TX_DEC0 Volume" value="106" />
-        <ctl name="TX_DEC1 Volume" value="106" />
+        <ctl name="TX_DEC0 Volume" value="112" />
+        <ctl name="TX_DEC1 Volume" value="112" />
     </path>
 
     <path name="voice-dmic-ef-tmus">
